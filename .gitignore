@@ -1,0 +1,8 @@
+# built data (run build_splits.py)
+data/
+*.part
+
+# Python / Jupyter / macOS
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

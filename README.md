@@ -1,5 +1,3 @@
-# Polish-WSD-Dataset
-
 # Polish WSD: train/test splits from the WSD Polish Datasets
 
 Ready-to-use Polish word sense disambiguation (WSD) data, built from the seven manually
@@ -14,9 +12,37 @@ This repository reorganises the original release into:
 
 Every labelled word has its exact character span in the sentence.
 
+## Quick start
+
+The data is not stored in this repository (see [Licences](#licences)). Build it with one command:
+
+```bash
+python build_splits.py
+```
+
+This downloads the original corpora from Hugging Face (about 180 MB, once) and writes everything to `data/`.
+It needs only Python 3.8+ and takes under a minute.
+
+Then load a split:
+
+```python
+import json
+train = [json.loads(line) for line in open("data/splits/train.jsonl", encoding="utf-8")]
+test  = [json.loads(line) for line in open("data/splits/test.jsonl", encoding="utf-8")]
+```
+
 ## Contents
 
+Repository:
 ```
+build_splits.py   downloads the corpora and builds everything below
+SOURCES.md        papers and licences of the corpora
+CITATION.cff      how to cite
+```
+
+Output (`data/`):
+```
+raw/            original downloads, unchanged
 corpora/        one file per corpus (sentences with at least one labelled word)
 splits/
   train.jsonl   Składnica, WikiGLEX, EmoGLEX, Walenty, KPWr
@@ -24,6 +50,7 @@ splits/
 instances.tsv   one row per labelled word, with corpus, split and character span
 senses.jsonl    one entry per plWordNet sense, with all its example sentences
 manifest.csv    counts and licence per corpus
+checksums.txt   SHA-256 of the downloaded files
 ```
 
 ## Statistics
@@ -100,12 +127,29 @@ The WordNet 3.0 and BabelNet IDs were added automatically by plWordNet's interli
 
 For cross-lingual evaluation, use only `synonymy` links or report the others separately.
 
+## Data version
+
+The statistics above were obtained from the Hugging Face files with these SHA-256 checksums.
+After a build, compare them with `data/checksums.txt`. If they differ, the source data has changed.
+
+```
+44fd10cc417524aee9feec9544601f618ea2c3d8fdf335e82f8e485eb44be192  skladnica_sentences.jsonl
+152e3a76f7ada65c4d6a02bba540ad8b17910345adaf1e07fc2c438475630043  wikiglex_sentences.jsonl
+91cf8679547d3584173cd66c3be3206e4736eac03cb11a4c9e123a820b7be45a  emoglex_sentences.jsonl
+a167708f8ff9b78cf43827f9a5dca9c0c142b780a5179393f7d8af4c42140ec0  walenty_sentences.jsonl
+9b148963c3c5d32f31f2eb9f0d0a6e393d8a16e5113c66347625b696e539ca61  kpwr_sentences.jsonl
+af4b67789cc5a44b26c86135166253046cdd0c0f76e2512022f2ee9153691c5f  kpwr-100_sentences.jsonl
+0970150e8cdf62a82d52bbe646c1faffeaee9c28a5f8473d19ca6691fed2c3a8  sherlock_sentences.jsonl
+```
+
 ## Licences
 
-Each corpus keeps its original licence (see the table above and `manifest.csv`).
-Składnica is GPL-3, and WikiGLEX and EmoGLEX are under the
-[plWordNet licence](http://plwordnet.pwr.wroc.pl/wordnet/licence).
-Check these before redistributing or using the data commercially.
+- **Code** (`build_splits.py`): MIT, see [`LICENSE`](LICENSE).
+- **Data:** each corpus keeps its original licence (see the table above, `manifest.csv` and [`SOURCES.md`](SOURCES.md)).
+  Składnica is GPL-3, and WikiGLEX and EmoGLEX are under the
+  [plWordNet licence](http://plwordnet.pwr.wroc.pl/wordnet/licence).
+  For this reason the data is not redistributed here: `build_splits.py` downloads it from the original source.
+  Check these licences before redistributing or using the data commercially.
 
 ## Citation
 

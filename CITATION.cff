@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite the original benchmark (preferred citation) and this repository."
+title: "Polish WSD: train/test splits from the WSD Polish Datasets"
+type: software
+authors:
+  - family-names: Benissmail
+    given-names: Abess
+repository-code: "https://github.com/abens12/Polish-WSD-Dataset"
+license: MIT
+keywords:
+  - word sense disambiguation
+  - Polish
+  - plWordNet
+preferred-citation:
+  type: conference-paper
+  title: "A Unified Sense Inventory for Word Sense Disambiguation in Polish"
+  authors:
+    - family-names: Janz
+      given-names: Arkadiusz
+    - family-names: Dziob
+      given-names: Agnieszka
+    - family-names: Oleksy
+      given-names: Marcin
+    - family-names: Baran
+      given-names: Joanna
+  collection-title: "Computational Science – ICCS 2022"
+  series: "Lecture Notes in Computer Science"
+  volume: 13351
+  start: 682
+  end: 689
+  year: 2022
+  publisher:
+    name: Springer
+  doi: "10.1007/978-3-031-08754-7_70"
