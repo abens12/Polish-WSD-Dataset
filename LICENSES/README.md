@@ -15,13 +15,29 @@ A corpus has the same file name in `corpora/` and in `splits/train/` or `splits/
 
 All corpora are annotated against plWordNet 4.5, which is under the plWordNet licence.
 
-**Changes made to the original data** (Hugging Face, `clarin-knext/wsd_polish_datasets`):
-sentences without any labelled word were removed, the format was simplified, and each labelled word's
-character span was added. In `splits/`, sentences repeated across corpora were also kept only once.
-The sense labels themselves are unchanged.
+## Modification notice
+
+All data files in this repository's releases are **modified versions** of the original corpora
+(Hugging Face, `clarin-knext/wsd_polish_datasets`, downloaded 2026-12-07).
+They were modified by Abess Benissmail in December 2026 (release v1.0 on 2026-12-07, v1.1 on 2026-12-07) as follows:
+
+- sentences without any labelled word were removed;
+- the format was simplified;
+- each labelled word's character span was added;
+- in `splits/`, sentences repeated across corpora were kept only once.
+
+The sense labels themselves are unchanged. Each modified file is distributed under the same licence as the
+corpus it comes from.
 
 **Credit:** CLARIN-PL, Wrocław University of Science and Technology, and the authors listed in
 [`../SOURCES.md`](../SOURCES.md).
+
+## Licences of the source texts
+
+The licences above are the ones CLARIN-PL gives for each annotated corpus. Some corpora are built from texts
+published elsewhere, which may have licences of their own. For example, WikiGLEX contains sentences from Polish
+Wikipedia, whose text is normally under CC BY-SA. The licence labels here repeat CLARIN-PL's exactly. If you reuse
+the sentences outside this dataset, also check the licence of their original source.
 
 The combined files that `build_splits.py` creates (`instances.tsv`, `senses.jsonl`) mix corpora under
 different licences. They are therefore not distributed here: build them locally, and follow each corpus's licence
