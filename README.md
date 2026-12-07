@@ -14,14 +14,20 @@ Every labelled word has its exact character span in the sentence.
 
 ## Quick start
 
-The data is not stored in this repository (see [Licences](#licences)). Build it with one command:
+There are two ways to get the data.
+
+**Download the corpora (v1.0).** The [Releases](https://github.com/abens12/Polish-WSD-Dataset/releases) page has
+`polish-wsd-corpora-v1.0.zip`, with the 7 per-corpus files, their licences and `manifest.csv`.
+
+**Build everything, including the train/test splits:**
 
 ```bash
 python build_splits.py
 ```
 
 This downloads the original corpora from Hugging Face (about 180 MB, once) and writes everything to `data/`.
-It needs only Python 3.8+ and takes under a minute.
+It needs only Python 3.8+ and takes under a minute. The splits, `instances.tsv` and `senses.jsonl` are available
+only this way, because they combine corpora under different licences (see [Licences](#licences)).
 
 Then load a split:
 
@@ -37,6 +43,7 @@ Repository:
 ```
 build_splits.py   downloads the corpora and builds everything below
 SOURCES.md        papers and licences of the corpora
+LICENSES/         full licence texts of the data, and which corpus uses which
 CITATION.cff      how to cite
 ```
 
@@ -145,11 +152,17 @@ af4b67789cc5a44b26c86135166253046cdd0c0f76e2512022f2ee9153691c5f  kpwr-100_sente
 ## Licences
 
 - **Code** (`build_splits.py`): MIT, see [`LICENSE`](LICENSE).
-- **Data:** each corpus keeps its original licence (see the table above, `manifest.csv` and [`SOURCES.md`](SOURCES.md)).
-  Składnica is GPL-3, and WikiGLEX and EmoGLEX are under the
-  [plWordNet licence](http://plwordnet.pwr.wroc.pl/wordnet/licence).
-  For this reason the data is not redistributed here: `build_splits.py` downloads it from the original source.
-  Check these licences before redistributing or using the data commercially.
+- **Data:** each corpus keeps its original licence. The full texts, and which corpus uses which, are in
+  [`LICENSES/`](LICENSES/README.md):
+  - Składnica: GNU GPL 3;
+  - WikiGLEX, EmoGLEX: [plWordNet licence](LICENSES/plWordNet.txt);
+  - Walenty, KPWr, KPWr-100: CC BY-SA 4.0;
+  - Sherlock: CC BY 4.0.
+- **Release zip:** contains only the per-corpus files, each under its own licence.
+- **Combined files:** `splits/`, `instances.tsv` and `senses.jsonl` mix corpora whose licences cannot be merged
+  into one (GPL-3 and CC BY-SA), so they are not distributed. Build them with `build_splits.py`.
+
+Check these licences before redistributing or using the data commercially.
 
 ## Citation
 
