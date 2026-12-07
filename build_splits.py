@@ -9,7 +9,8 @@ Steps:
     2. Keep only sentences with at least one labelled word, and find each labelled word's character span.
     3. Split: KPWr-100 and Sherlock are test, all other corpora are train.
     4. Remove repeated sentences (test first, so sentences shared by KPWr-100 and KPWr stay in test).
-    5. Write corpora/, splits/, instances.tsv, senses.jsonl, manifest.csv and checksums.txt.
+    5. Write corpora/, splits/train/ and splits/test/ (one file per corpus, so each file keeps a single
+       licence), instances.tsv, senses.jsonl, manifest.csv and checksums.txt.
 
 Only the Python standard library is needed (Python 3.8+).
 """
@@ -125,7 +126,7 @@ def same_text(text):
 
 def build(out):
     raw = out / "raw"
-    for d in [raw, out / "corpora", out / "splits"]:
+    for d in [raw, out / "corpora"] + [out / "splits" / s for s in SPLITS]:
         d.mkdir(parents=True, exist_ok=True)
 
     print("1. Download")
@@ -153,8 +154,11 @@ def build(out):
                     continue
                 seen.add(k)
                 split_data[split].append(r)
+    # one file per corpus inside each split, so every file keeps a single licence
     for split in SPLITS:
-        write_jsonl(out / "splits" / f"{split}.jsonl", split_data[split])
+        for name in [n for n, (sp, _) in CORPORA.items() if sp == split]:
+            write_jsonl(out / "splits" / split / f"{name}.jsonl",
+                        [r for r in split_data[split] if r["corpus"] == name])
 
     # instances.tsv: every labelled word of the splits, one row each
     cols = ["instance_id", "sentence_id", "corpus", "split", "lemma", "pos", "multiword", "target", "start", "end",

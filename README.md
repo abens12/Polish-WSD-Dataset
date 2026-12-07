@@ -16,25 +16,31 @@ Every labelled word has its exact character span in the sentence.
 
 There are two ways to get the data.
 
-**Download the corpora (v1.0).** The [Releases](https://github.com/abens12/Polish-WSD-Dataset/releases) page has
-`polish-wsd-corpora-v1.0.zip`, with the 7 per-corpus files, their licences and `manifest.csv`.
+**1. Download the train/test splits (v1.1).** The
+[latest release](https://github.com/abens12/Polish-WSD-Dataset/releases/latest) has
+`polish-wsd-v1.1.zip`, with the train and test splits, the per-corpus files, their licences and `manifest.csv`.
 
-**Build everything, including the train/test splits:**
+**2. Or build everything yourself:**
 
 ```bash
 python build_splits.py
 ```
 
 This downloads the original corpora from Hugging Face (about 180 MB, once) and writes everything to `data/`.
-It needs only Python 3.8+ and takes under a minute. The splits, `instances.tsv` and `senses.jsonl` are available
-only this way, because they combine corpora under different licences (see [Licences](#licences)).
+It needs only Python 3.8+ and takes under a minute. `instances.tsv` and `senses.jsonl` are available only this way,
+because they combine corpora under different licences (see [Licences](#licences)).
 
-Then load a split:
+Each split is a folder with one file per corpus, so that every file keeps a single licence.
+Load a split by reading all its files:
 
 ```python
-import json
-train = [json.loads(line) for line in open("data/splits/train.jsonl", encoding="utf-8")]
-test  = [json.loads(line) for line in open("data/splits/test.jsonl", encoding="utf-8")]
+import glob, json
+
+def load(split, folder="data/splits"):
+    return [json.loads(line) for f in sorted(glob.glob(f"{folder}/{split}/*.jsonl"))
+            for line in open(f, encoding="utf-8")]
+
+train, test = load("train"), load("test")
 ```
 
 ## Contents
@@ -51,9 +57,9 @@ Output (`data/`):
 ```
 raw/            original downloads, unchanged
 corpora/        one file per corpus (sentences with at least one labelled word)
-splits/
-  train.jsonl   Składnica, WikiGLEX, EmoGLEX, Walenty, KPWr
-  test.jsonl    KPWr-100, Sherlock
+splits/         repeated sentences removed; one file per corpus
+  train/        skladnica, wikiglex, emoglex, walenty, kpwr (.jsonl)
+  test/         kpwr-100, sherlock (.jsonl)
 instances.tsv   one row per labelled word, with corpus, split and character span
 senses.jsonl    one entry per plWordNet sense, with all its example sentences
 manifest.csv    counts and licence per corpus
@@ -97,7 +103,7 @@ checksums.txt   SHA-256 of the downloaded files
 
 ## File formats
 
-**`splits/*.jsonl`, `corpora/*.jsonl`:** one sentence per line.
+**`splits/<split>/*.jsonl`, `corpora/*.jsonl`:** one sentence per line.
 ```json
 {"id": "sherlock.00121821.s0000", "corpus": "sherlock", "split": "test",
  "text": "Zatem to pani siostra o niego prosiła?",
@@ -158,9 +164,9 @@ af4b67789cc5a44b26c86135166253046cdd0c0f76e2512022f2ee9153691c5f  kpwr-100_sente
   - WikiGLEX, EmoGLEX: [plWordNet licence](LICENSES/plWordNet.txt);
   - Walenty, KPWr, KPWr-100: CC BY-SA 4.0;
   - Sherlock: CC BY 4.0.
-- **Release zip:** contains only the per-corpus files, each under its own licence.
-- **Combined files:** `splits/`, `instances.tsv` and `senses.jsonl` mix corpora whose licences cannot be merged
-  into one (GPL-3 and CC BY-SA), so they are not distributed. Build them with `build_splits.py`.
+- **Release zip:** the splits and the corpora, with one file per corpus, so each file is under a single licence.
+- **Combined files:** `instances.tsv` and `senses.jsonl` mix corpora whose licences cannot be merged into one
+  (GPL-3 and CC BY-SA), so they are not distributed. Build them with `build_splits.py`.
 
 Check these licences before redistributing or using the data commercially.
 
