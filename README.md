@@ -17,9 +17,10 @@ Every labelled word has its exact character span in the sentence.
 
 There are two ways to get the data.
 
-**1. Download the train/test splits (v1.1).** The
+**1. Download the train/test splits (v1.2).** The
 [latest release](https://github.com/abens12/Polish-WSD-Dataset/releases/latest) has
-`polish-wsd-v1.1.zip`, with the train and test splits, the per-corpus files, their licences and `manifest.csv`.
+`polish-wsd-v1.2.zip`, with the train and test splits, the per-corpus files, the plWordNet 4.5 sense inventory
+with definitions, their licences and `manifest.csv`.
 
 **2. Or build everything yourself:**
 
