@@ -8,7 +8,8 @@ This repository reorganises the original release into:
 - one clean file per corpus;
 - a train/test split with repeated sentences removed;
 - a table of all labelled words;
-- a sense-centred file (each plWordNet sense with its example sentences).
+- a sense-centred file (each plWordNet sense with its example sentences);
+- a sense inventory: all plWordNet 4.5 senses of every labelled lemma, with their Polish definitions.
 
 Every labelled word has its exact character span in the sentence.
 
@@ -16,9 +17,10 @@ Every labelled word has its exact character span in the sentence.
 
 There are two ways to get the data.
 
-**1. Download the train/test splits (v1.1).** The
+**1. Download the train/test splits (v1.2).** The
 [latest release](https://github.com/abens12/Polish-WSD-Dataset/releases/latest) has
-`polish-wsd-v1.1.zip`, with the train and test splits, the per-corpus files, their licences and `manifest.csv`.
+`polish-wsd-v1.2.zip`, with the train and test splits, the per-corpus files, the plWordNet 4.5 sense inventory
+with definitions, their licences and `manifest.csv`.
 
 **2. Or build everything yourself:**
 
@@ -29,6 +31,12 @@ python build_splits.py
 This downloads the original corpora from Hugging Face (about 180 MB, once) and writes everything to `data/`.
 It needs only Python 3.8+ and takes under a minute. `instances.tsv` and `senses.jsonl` are available only this way,
 because they combine corpora under different licences (see [Licences](#licences)).
+
+To also build the sense inventory with definitions (downloads plWordNet 4.5, about 375 MB, once):
+
+```bash
+python build_senses.py
+```
 
 Each split is a folder with one file per corpus, so that every file keeps a single licence.
 Load a split by reading all its files:
@@ -48,6 +56,7 @@ train, test = load("train"), load("test")
 Repository:
 ```
 build_splits.py   downloads the corpora and builds everything below
+build_senses.py   downloads plWordNet 4.5 and builds senses/
 SOURCES.md        papers and licences of the corpora
 LICENSES/         full licence texts of the data, and which corpus uses which
 CITATION.cff      how to cite
@@ -64,6 +73,8 @@ instances.tsv   one row per labelled word, with corpus, split and character span
 senses.jsonl    one entry per plWordNet sense, with all its example sentences
 manifest.csv    counts and licence per corpus
 checksums.txt   SHA-256 of the downloaded files
+senses/
+  plwn45_senses.jsonl   all plWordNet 4.5 senses of every labelled lemma, with definitions
 ```
 
 ## Statistics
@@ -125,6 +136,27 @@ plwn_lex_id, plwn_syn_id, pwn_syn_id, bn_syn_id, mapping_relation, sentence`.
 
 Sense labels look like `pani.3.n`: lemma *pani*, sense 3, noun.
 
+**`senses/plwn45_senses.jsonl`:** one plWordNet 4.5 sense per line. For every lemma and part of speech
+labelled in the corpora, *all* its senses are listed (also those never used in the corpora), so a system can
+choose between them.
+```json
+{"sense": "zamek.2.n", "lemma": "zamek", "pos": "n", "variant": 2, "plwn_id": 11021,
+ "definition": "mechanizm lub urządzenie do zamykania np. drzwi, szuflad, walizek.",
+ "definition_source": "lexical unit", "in_corpora": 9}
+```
+`sense` matches the corpora's labels (matched without regard to case: the corpora write some proper nouns in
+lower case, e.g. `kalisz.1.n`). `plwn_id` is the plWordNet lexical unit ID. `definition` is the unit's own
+definition, or else its synset's, or `null` when plWordNet has none. `in_corpora` counts the labelled words with
+this sense.
+
+| | Candidate senses | With a definition |
+|---|---|---|
+| All senses of the labelled lemmas | 60,872 | 73% |
+| Senses used in the corpora | 33,746 | 72% |
+
+80% of train and 73% of test labelled words have a definition for their correct sense. 14 senses used in the
+corpora (21 labelled words) are not in plWordNet 4.5; they are listed with `plwn_id: null`.
+
 ## Links to WordNet and BabelNet
 
 The WordNet 3.0 and BabelNet IDs were added automatically by plWordNet's interlingual mapping. They are
@@ -164,7 +196,9 @@ af4b67789cc5a44b26c86135166253046cdd0c0f76e2512022f2ee9153691c5f  kpwr-100_sente
   - WikiGLEX, EmoGLEX: [plWordNet licence](LICENSES/plWordNet.txt);
   - Walenty, KPWr, KPWr-100: CC BY-SA 4.0;
   - Sherlock: CC BY 4.0.
-- **Release zip:** the splits and the corpora, with one file per corpus, so each file is under a single licence.
+- **Sense inventory** (`senses/plwn45_senses.jsonl`): definitions from plWordNet 4.5, under the
+  [plWordNet licence](LICENSES/plWordNet.txt), redistributed with the permission of CLARIN-PL.
+- **Release zip:** the splits, the corpora and the sense inventory, with one licence per file.
 - **Combined files:** `instances.tsv` and `senses.jsonl` mix corpora whose licences cannot be merged into one
   (GPL-3 and CC BY-SA), so they are not distributed. Build them with `build_splits.py`.
 
@@ -178,4 +212,5 @@ If you use this data, cite the original benchmark:
 > Disambiguation in Polish. *Computational Science – ICCS 2022*, LNCS 13351, pp. 682–689.
 > https://doi.org/10.1007/978-3-031-08754-7_70
 
-plus the papers of the individual corpora you use (listed in `SOURCES.md`).
+plus the papers of the individual corpora you use (listed in `SOURCES.md`), and plWordNet if you use the
+definitions (Maziarz et al., 2016; see `SOURCES.md`).

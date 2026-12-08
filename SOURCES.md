@@ -5,6 +5,7 @@
 - Sense inventory: plWordNet 4.5 (http://plwordnet.pwr.wroc.pl/wordnet/). Links to Princeton WordNet 3.0 and BabelNet 4.0 were added automatically through plWordNet's interlingual mapping. Only `mapping_relation = synonymy` is an exact equivalent.
 - Annotation: manual, "2+1" (two annotators plus an adjudicator), inter-annotator agreement > 0.6 PSA; professional linguists of CLARIN-PL; tools WordNet-Loom and Inforex. Tokenisation and tagging: MorphoDiTa. Multi-word expressions: Corpus2-MWE (only MWEs present in plWordNet).
 - Full-text annotation in all corpora except KPWr (partial).
+- Definitions (`senses/plwn45_senses.jsonl`): plWordNet 4.5 database dump `wordnet_work_4_5_sanitized.zip`, CLARIN-PL repository, http://hdl.handle.net/11321/834 (plWordNet licence; redistributed with CLARIN-PL's permission).
 - Known limitations (dataset card): plWordNet may lack some senses; novel senses were not marked; some corpora are biased towards the most frequent senses.
 
 ## Licences
