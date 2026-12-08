@@ -15,6 +15,21 @@ A corpus has the same file name in `corpora/` and in `splits/train/` or `splits/
 
 All corpora are annotated against plWordNet 4.5, which is under the plWordNet licence.
 
+## Sense inventory (definitions)
+
+| Licence file | Source | Data file |
+|---|---|---|
+| [`plWordNet.txt`](plWordNet.txt) | plWordNet 4.5 | `senses/plwn45_senses.jsonl` |
+
+`senses/plwn45_senses.jsonl` contains the Polish definitions of plWordNet 4.5 senses
+(CLARIN-PL repository, handle 11321/834). plWordNet 4.5 is under the plWordNet licence, on the same terms as
+plWordNet 4.2, whose text is in [`plWordNet.txt`](plWordNet.txt). CLARIN-PL confirmed this and gave permission to
+redistribute the definitions in December 2026, on condition that the full licence and copyright notice are
+included and that plWordNet and CLARIN-PL are credited.
+
+**Credit:** plWordNet, © Wrocław University of Science and Technology (formerly Wrocław University of Technology),
+distributed by CLARIN-PL.
+
 ## Modification notice
 
 All data files in this repository's releases are **modified versions** of the original corpora
